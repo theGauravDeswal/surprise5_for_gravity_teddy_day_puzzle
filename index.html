@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Day 4 – Teddy Day</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: radial-gradient(circle at top, #2b000f, #000);
+  text-align: center;
+  padding-top: 40px;
+  color: #ffd6e0;
+  overflow-x: hidden;
+}
+
+h1 {
+  color: #ff4d6d;
+}
+
+#teddy {
+  font-size: 120px;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: transform 0.2s, filter 0.2s;
+  filter: drop-shadow(0 0 10px #ff4d6d);
+}
+
+#teddy:active {
+  transform: scale(1.15);
+  filter: drop-shadow(0 0 25px #ff758f);
+}
+
+#heart {
+  font-size: 40px;
+  animation: pulse 0.8s infinite;
+  margin-bottom: 10px;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.4); }
+  100% { transform: scale(1); }
+}
+
+#sentence {
+  margin-top: 25px;
+  font-size: 24px;
+  min-height: 40px;
+  color: #ffb3c6;
+}
+
+#result {
+  margin-top: 10px;
+  font-size: 20px;
+  color: #ff758f;
+  font-style: italic;
+}
+
+#finalMsg {
+  display: none;
+  margin-top: 30px;
+  font-size: 24px;
+  color: #ff4d6d;
+}
+
+/* Teddy rain */
+.teddyRain {
+  position: fixed;
+  top: -50px;
+  font-size: 30px;
+  animation: fall linear infinite;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  from { transform: translateY(-50px); opacity:1; }
+  to { transform: translateY(110vh); opacity:0.8; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>🧸 Touch the Teddy… slowly 🧸</h1>
+<p>Every touch awakens something deeper.</p>
+
+<div id="heart">❤️</div>
+<div id="teddy">🧸</div>
+
+<div id="sentence"></div>
+<div id="result"></div>
+
+<div id="finalMsg">
+<b style="font-size:28px; color:#ffb3c6;">You unlocked today’s letter: U 💌</b><br><br>
+
+Some people are soft.<br>
+Some are sweet.<br><br>
+
+You are calm on the outside…<br>
+and dangerously magnetic inside.<br><br>
+
+✨ Happy Teddy Day ✨<br><br>
+
+Not every teddy is meant for comfort.<br>
+Some are meant to awaken feelings.
+</div>
+
+<script>
+const words = ["Your", "calm", "hides", "dangerous", "attraction."];
+const tapMessages = [
+  "That felt intentional…",
+  "You’re awakening something…",
+  "Slow… that’s powerful.",
+  "Now it’s hard to ignore.",
+  "You know your effect."
+];
+
+let index = 0;
+let sentence = "";
+
+const teddy = document.getElementById("teddy");
+const result = document.getElementById("result");
+const sentenceDiv = document.getElementById("sentence");
+
+teddy.onclick = () => {
+  if(index < words.length) {
+    sentence += words[index] + " ";
+    sentenceDiv.innerText = sentence;
+    result.innerText = tapMessages[index];
+    index++;
+  } else {
+    unlockMessage();
+  }
+};
+
+function unlockMessage() {
+  teddy.style.display = "none";
+  document.getElementById("heart").style.display = "none";
+  document.getElementById("finalMsg").style.display = "block";
+  startTeddyRain();
+}
+
+function startTeddyRain() {
+  setInterval(() => {
+    const teddy = document.createElement("div");
+    teddy.classList.add("teddyRain");
+    teddy.innerHTML = "🧸";
+    teddy.style.left = Math.random() * 100 + "vw";
+    teddy.style.animationDuration = (3 + Math.random() * 3) + "s";
+    document.body.appendChild(teddy);
+
+    setTimeout(() => teddy.remove(), 6000);
+  }, 200);
+}
+</script>
+
+</body>
+</html>
